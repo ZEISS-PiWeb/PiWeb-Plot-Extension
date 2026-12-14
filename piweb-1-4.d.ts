@@ -1505,7 +1505,7 @@ declare module "piweb/data" {
 	/**
 	* @private
 	*/
-	export { PlotPoint, PlotPointState, CurvePlotPoint } from "piweb/data/plot/point";
+	export { PlotPoint, PlotPointState, CurvePlotPoint, CirclePlotPoint, CylinderPlotPoint, FourierPlotPoint, LinePlotPoint, PitchPlotPoint, PlanePlotPoint } from "piweb/data/plot/point";
 	/**
 	 * @private
 	 */
@@ -6848,12 +6848,12 @@ declare module "piweb/drawing/transform/transforms" {
 
 
 declare module "piweb/package" {
-	
+
 }
 
 
 declare module "piweb/package/package" {
-	
+
 }
 
 
@@ -7032,12 +7032,12 @@ declare module "piweb/resources/path" {
 
 
 declare module "piweb/tips" {
-	
+
 }
 
 
 declare module "piweb/tips/package" {
-	
+
 }
 
 
@@ -7478,7 +7478,7 @@ declare module "iter" {
         setSymmetricDifference(other: Iterable<T>, comparer?: Comparer<T>): Iter<T>;
         setDifference(other: Iterable<T>, comparer?: Comparer<T>): Iter<T>;
 		interleave<U>(other: Iterable<U>): Iter<(T | U)>;
-		
+
 		/**
 		 * Returns an index-value-pair for each value in this iter.
 		 * @example

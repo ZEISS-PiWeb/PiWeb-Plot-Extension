@@ -1546,7 +1546,7 @@ declare module "piweb/data" {
 	/**
 	* @private
 	*/
-	export { PlotPoint, PlotPointState, CurvePlotPoint } from "piweb/data/plot/point";
+	export { PlotPoint, PlotPointState, CurvePlotPoint, CirclePlotPoint, CylinderPlotPoint, FourierPlotPoint, LinePlotPoint, PitchPlotPoint, PlanePlotPoint } from "piweb/data/plot/point";
 	/**
 	 * @private
 	 */

@@ -6205,6 +6205,16 @@ declare module "piweb/resources/path" {
 }
 
 
+declare module "piweb/tips" {
+	
+}
+
+
+declare module "piweb/tips/package" {
+	
+}
+
+
 
 
 //declare var process: NodeJS.Process;

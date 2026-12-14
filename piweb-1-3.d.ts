@@ -287,44 +287,54 @@ declare module "piweb/environment" {
 	/**
 	 * If `true`, the plot is rendered by PiWeb Designer, otherwise it's rendered by PiWeb Monitor. Some very complex elements don't render
 	 * their complete content while in design mode, to guarantee a smooth and fluent editing in PiWeb Designer.
+	 * @host
 	 */
 	export function isDesignMode(): boolean;
 	/**
 	 * Returns the current size of the element in **millimeters**.
+	 * @host
 	 */
 	export function getSize(): Size;
 	/**
 	 * Returns the position of the element on the report page in **millimeters**.
+	 * @host
 	 */
 	export function getLocation(): Point;
 	/**
 	 * If the extensions defined multiple toolbox entries in the `package.json` manifest file, this property can be used to find out which entry the user picked.
 	 * The returned value is the property name used as toolbox entry id in the manifest.
+	 * @host
 	 */
 	export const toolboxItemName: string;
 	/**
 	 * Gets the name of the hosting PiWeb client.
+	 * @host
 	 */
 	export const clientString: string;
 	/**
 	 * Gets the version of the hosting PiWeb client.
+	 * @host
 	 */
 	export const clientVersion: string;
 	/**
 	 * Gets the semantic version of the plot extension API that is used to host the plot.
+	 * @host
 	 */
 	export const apiVersion: string;
 	/**
 	 * Returns prefered display unit of length. This can be configured in the settings menu of Piweb Designer and PiWeb Monitor.
+	 * @host
 	 */
 	export function getLengthUnit(): LengthUnit;
 	/**
 	 * Returns prefered display unit of angles. This can be configured in the settings menu of Piweb Designer and PiWeb Monitor.
+	 * @host
 	 */
 	export function getAngleUnit(): AngleUnit;
 	/**
 	 * Returns prefered number of decimal places of displayed values. This can be configured in the settings menu of Piweb Designer and PiWeb Monitor.
 	 * Use this only as a fallback value in case no prefered number of decimal places is configured for the displayed characteristic by attribute K2022.
+	 * @host
 	 */
 	export function getDecimalPlaces(): number;
 	export type LimitUsageReference = "nominal" | "middleOfTolerance";
@@ -347,6 +357,10 @@ declare module "piweb/environment" {
 	    readonly name: string;
 	    readonly priority: number;
 	}
+	/**
+	 * Returns the limit configuration that can be specified for a report.
+	 * @host
+	 */
 	export function getLimitsConfiguration(): LimitsConfiguration;
 }
 
@@ -385,26 +399,31 @@ declare module "piweb/expressions" {
 	export type ExpressionDataType = SimpleExpressionData | ExpressionDataArray;
 	/**
 	 * Evaluates the specified expression and returns the result untyped.
+	 * @host
 	 */
 	export function evaluate(expression: string): ExpressionDataType;
 	/**
 	 * Evaluates the specified expression and returns the result as `string` or `undefined`, in case the result can't be converted into a `string` representation.
 	 * @param expression The expression to evaluate.
+	 * @host
 	 */
 	export function evaluateAsString(expression: string): string | undefined;
 	/**
 	 * Evaluates the specified expression and returns the result as `number` or `undefined`, in case the result can't be converted into a `number` representation.
 	 * @param expression The expression to evaluate.
+	 * @host
 	 */
 	export function evaluateAsNumber(expression: string): number | undefined;
 	/**
 	 * Evaluates the specified expression and returns the result as `date` or `undefined`, in case the result can't be converted into a `date` representation.
 	 * @param expression The expression to evaluate.
+	 * @host
 	 */
 	export function evaluateAsDate(expression: string): Date | undefined;
 	/**
 	 * Evaluates the specified expression and returns the result as `array` or `undefined`, in case the result wasn't an `array` of any kind.
 	 * @param expression The expression to evaluate.
+	 * @host
 	 */
 	export function evaluateAsArray(expression: string): ExpressionDataArray | undefined;
 }
@@ -454,6 +473,7 @@ declare module "piweb/format" {
 	 * return NaN in case parsing wasn't possible.
 	 * @param str The string to parse.
 	 * @param culture The culture to use for parsing. The function will use the invariant culture by default.
+	 * @host
 	 */
 	export function parseNumber(str: string, culture?: CultureInfoDescription): number;
 	/**
@@ -464,6 +484,7 @@ declare module "piweb/format" {
 	 * Please refer to the [.Net date and time format specification](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings)
 	 * for a complete list of possible format strings.
 	 * @param culture
+	 * @host
 	 */
 	export function formatDate(date: Date, offsetHours?: number, format?: string, culture?: CultureInfoDescription): string;
 	/**
@@ -471,6 +492,7 @@ declare module "piweb/format" {
 	 * @param str The string to parse
 	 * @param culture The culture to use for parsing. The function will use the invariant culture by default.
 	 * @param dateKind The date kind to use for parsing.
+	 * @host
 	 */
 	export function parseDate(str: string, culture?: CultureInfoDescription, dateKind?: DateKind): Date;
 	/**
@@ -481,6 +503,7 @@ declare module "piweb/format" {
 	 * for a complete list of possible format strings.
 	 * @param culture The culture to use for parsing. The function will use the invariant culture by default.
 	 * @param dateKind The date kind to use for parsing.
+	 * @host
 	 */
 	export function parseDateExact(str: string, format?: string, culture?: CultureInfoDescription, dateKind?: DateKind): Date;
 }
@@ -542,24 +565,28 @@ declare module "piweb/logger" {
 	 * Generates a log message with the `debug` log level.
 	 * @param format The format string that shall be logged.
 	 * @param param The parameters of the format string.
+	 * @host
 	 */
 	export function debug(format: any, ...param: any[]): void;
 	/**
 	 * Generates a log message with the `info` log level.
 	 * @param format The format string that shall be logged.
 	 * @param param The parameters of the format string.
+	 * @host
 	 */
 	export function info(format: any, ...param: any[]): void;
 	/**
 	 * Generates a log message with the `warning` log level.
 	 * @param format The format string that shall be logged.
 	 * @param param The parameters of the format string.
+	 * @host
 	 */
 	export function warn(format: any, ...param: any[]): void;
 	/**
 	 * Generates a log message with the `error` log level.
 	 * @param format The format string that shall be logged.
 	 * @param param The parameters of the format string.
+	 * @host
 	 */
 	export function error(format: any, ...param: any[]): void;
 }
@@ -623,51 +650,61 @@ declare module "piweb/properties" {
 	/**
 	 * Returns the value of the property with the name `id` as a boolean.
 	 * @param id The name of the property.
+	 * @host
 	 */
 	export function getBooleanProperty(id: string): boolean;
 	/**
 	 * Returns the value of the property with the name `id` as a string.
 	 * @param id The name of the property.
+	 * @host
 	 */
 	export function getStringProperty(id: string): string;
 	/**
 	 * Returns the value of the property with the name `id` as an integral number.
 	 * @param id The name of the property.
+	 * @host
 	 */
 	export function getIntegerProperty(id: string): number;
 	/**
 	 * Returns the value of the property with the name `id` as a floating point number.
 	 * @param id The name of the property.
+	 * @host
 	 */
 	export function getDoubleProperty(id: string): number;
 	/**
 	 * Returns the value of the property with the name `id` as a color.
 	 * @param id The name of the property.
+	 * @host
 	 */
 	export function getColorProperty(id: string): Color;
 	/**
 	 * Returns the value of the property with the name `id` as an array of colors.
 	 * @param id The name of the property.
+	 * @host
 	 */
 	export function getColorSchemeProperty(id: string): Color[];
 	/**
 	 * Returns the value of the property with the name `id` as a brush.
 	 * @param id The name of the property.
+	 * @host
 	 */
 	export function getBrushProperty(id: string): Brush;
 	/**
 	 * Returns the value of the property with the name `id` as a pen.
 	 * @param id The name of the property.
+	 * @host
 	 */
 	export function getPenProperty(id: string): Pen;
 	/**
 	 * Returns the value of the property with the name `id` as a font.
 	 * @param id The name of the property.
+	 * @host
 	 */
 	export function getFontProperty(id: string): Font;
 	/**
 	 * Returns the value of the property with the name `id` as an enumerated string.
 	 * @param id The name of the property.
+	 * @host
 	 */
 	export function getEnumProperty(id: string): string;
 }
@@ -687,7 +724,6 @@ declare module "piweb/tooltips" {
 	 *
 	 * ```TypeScript
 	 * import * as piweb from 'piweb';
-	 * import tooltips = piweb.tooltips;
 	 *
 	 * piweb.events.on("render", render);
 	 *
@@ -697,6 +733,27 @@ declare module "piweb/tooltips" {
 	 * 	...
 	 * }
 	 * ```
+	 *
+	 * You can also add predefined information for certain entities to a tooltip, which will look exactly like the built in tooltips you find on many plots in PiWeb:
+	 *
+	 * ```TypeScript
+	 * import * as piweb from 'piweb';
+	 *
+	 * piweb.events.on("render", render);
+	 *
+	 * function render(context: piweb.drawing.DrawingContext) {
+	 * 		const tooltip = new Tooltip();
+	 *
+	 * 		tooltip.addMeasurementValueInformations(value);
+	 *
+	 * 		piweb.tooltips.placeTooltip(context, [0,0], tooltip );
+	 *
+	 * 	...
+	 * }
+	 * ```
+	 *
+	 * For more complex geometries than a single point, it's possible to create a highlight geometry with the [[DrawingContext.placeHighlight|placeHighlight]] function of the [[DrawingContext]].
+	 *
 	 * @module tooltips
 	 */ /**
 	* @preferred
@@ -727,7 +784,7 @@ declare module "piweb/tooltips" {
 	     * Initializes a new instance of the [[Tooltip]] class.
 	     * @param content The primary content of the tooltip. When specifying a measurement value or an inspection plan item, PiWeb will generate a generic tooltip for the entity.
 	     */
-	    constructor(content?: string | MeasurementValue | InspectionPlanItem);
+	    constructor(content?: string | MeasurementValue | InspectionPlanItem | Measurement);
 	    /**
 	     * Adds a new line to the tooltip.
 	     * @param text The content of the tooltip line.
@@ -988,6 +1045,7 @@ declare module "piweb/data/configuration" {
 	import { Iter } from 'iter';
 	/**
 	 * Returns the database configuration from the PiWeb server.
+	 * @host
 	 */
 	export function getConfiguration(): Configuration;
 	/**
@@ -1191,6 +1249,7 @@ declare module "piweb/data/defect" {
 	 * Sets a value indicating whether this plot needs to fetch defects.
 	 * @param value
 	 * @version 1.1
+	 * @host
 	 */
 	export function setFetchDefects(value: boolean): void;
 	/**
@@ -1366,6 +1425,7 @@ declare module "piweb/data/defect" {
 	 * The defects are grouped by the measurement value they are associated to. Such a group or bundle is called [[DefectPlot]]. You can iterate
 	 * either the defects or the plots by calling the [[getPlots]] method of the collection.
 	 * @version 1.1
+	 * @host
 	 */
 	export function getDefectCollection(): DefectCollection;
 }
@@ -1595,6 +1655,7 @@ declare module "piweb/data/inspection" {
 	}
 	/**
 	 * Returns all inspection plan items that are bound to the plot extension element with databinding. You can change the databinding in PiWeb Designer.
+	 * @host
 	 */
 	export function getInspectionPlanCollection(): InspectionPlanCollection;
 	/**
@@ -1844,6 +1905,7 @@ declare module "piweb/data/measurements" {
 	/**
 	 * Returns all measurements that are associated to the parts that are bound to the plot extension element with databinding.
 	 * You can change the databinding and the measurement selection in PiWeb Designer.
+	 * @host
 	 */
 	export function getMeasurementCollection(): MeasurementCollection;
 }
@@ -2230,6 +2292,7 @@ declare module "piweb/data/raw_data" {
 	 * function setRawDataSources( Iterable<RawDataEntity> sources ) : void;
 	 * function getRawDataSources() : Iterable<RawDataEntity>;
 	 * ```
+	 * @host
 	 */
 	export function getRawDataCollection(): RawDataCollection;
 	/**
@@ -2247,10 +2310,12 @@ declare module "piweb/data/raw_data" {
 	 * from all entities, including measurement values. When the databinding of the plot extension element features a lot of characteristics
 	 * and measurements, the raw data fetching can have a large performance impact.
 	 * @param sources
+	 * @host
 	 */
 	export function setRawDataSources(sources: Iterable<RawDataEntity>): void;
 	/**
 	 * Returns the raw data entities from which the plot extension fetches the raw data.
+	 * @host
 	 */
 	export function getRawDataSources(): Iterable<RawDataEntity>;
 }
@@ -2351,10 +2416,12 @@ declare module "piweb/data/volume" {
 	    getMeasurementGuid(): string | undefined;
 	    /**
 	     * Returns the slice with the specified index in the specified direction as [[Buffer]].
+	     * @host
 	     */
 	    getSliceBuffer(direction: VolumeDirection, index: number): Buffer | undefined;
 	    /**
 	     * Returns the slice with the specified index in the specified direction as [[HostBinary]].
+	     * @host
 	     */
 	    getSlice(direction: VolumeDirection, index: number): HostBinary | undefined;
 	}
@@ -2420,17 +2487,20 @@ declare module "piweb/data/volume" {
 	 * function getVolumeSources() : Iterable<RawDataEntity>;
 	 * ```
 	 * @version 1.1
+	 * @host
 	 */
 	export function getVolumeCollection(): VolumeCollection;
 	/**
 	 * Sets the raw data entities from which the plot extension fetches the volumes.
 	 * @param sources
 	 * @version 1.1
+	 * @host
 	 */
 	export function setVolumeSources(sources: Iterable<RawDataEntity>): void;
 	/**
 	 * Returns the raw data entities from which the plot extension fetches the volumes.
 	 * @version 1.1
+	 * @host
 	 */
 	export function getVolumeSources(): Iterable<RawDataEntity>;
 }
@@ -3461,11 +3531,13 @@ declare module "piweb/drawing/geometry/geometries" {
 	    static create(description?: GeometryDescription): Geometry;
 	    /**
 	     * Returns the bounding box of the geometry.
+	     * @host
 	     */
 	    measure(): GeometryMeasurements;
 	    /**
 	     * Returns the bounding box of the specified geometry.
 	     * @param geometryDescription The geometry to measure.
+	     * @host
 	     */
 	    static measure(geometryDescription: GeometryDescription): GeometryMeasurements;
 	    /**
@@ -4462,6 +4534,7 @@ declare module "piweb/drawing/image/bitmap" {
 	    static loadFromResource(path: string, layout?: BitmapDataLayout): Bitmap;
 	    /**
 	     * Loads the size and resolution of the image.
+	     * @host
 	     */
 	    measure(): BitmapMeasurements;
 	}
@@ -5632,10 +5705,12 @@ declare module "piweb/drawing/text/formatted_text" {
 	    serialize(target: BufferWriter): void;
 	    /**
 	     * Measures the formatted text and returns a  [[TextMeasurements]] object that contains information about the final size and layout.
+	     * @host
 	     */
 	    measure(): TextMeasurements;
 	    /**
 	     * Measures the specified formatted text and returns a  [[TextMeasurements]] object that contains information about the final size and layout.
+	     * @host
 	     */
 	    static measure(formattedText: FormattedTextDescription): TextMeasurements;
 	}
@@ -6202,11 +6277,13 @@ declare module "piweb/resources" {
 	/**
 	 * Returns a buffer that contains the data of the file at the specified path.
 	 * @param path
+	 * @host
 	 */
 	export function readFileBufferSync(path: string): Buffer;
 	/**
 	 * Returns a host binary that contains the data of the file at the specified path.
 	 * @param path
+	 * @host
 	 */
 	export function readFileSync(path: string): HostBinary;
 }
